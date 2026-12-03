@@ -17,8 +17,15 @@ async function main() {
   const shotsDst = join(O, 'screenshots');
   copyDir(shotsSrc, shotsDst);
   
-  // Build dossier
-  const dossier = buildDossier(gameDst, shotsDst);
+  // Build dossier from output directory
+  const caps = {
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+    game_path_max_bytes: 1000,
+  };
+  const dossier = buildDossier(O, caps);
   writeFileSync(join(O, 'dossier.json'), dossier);
 }
 
