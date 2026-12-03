@@ -1,7 +1,7 @@
 // Velocity Racing Game entry point - copies game/ and screenshots/ to output and builds dossier
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildDossier } from './makefun-game.ts';
+import { buildDossier } from './game/makefun-game-lib.ts';
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
